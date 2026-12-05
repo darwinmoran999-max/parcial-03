@@ -1,0 +1,97 @@
+<header class="encabezado">
+  <div class="encabezado-contenido">
+    <span class="logo" aria-hidden="true">🛍️</span>
+    <div>
+      <h1>Catálogo de Productos</h1>
+      <p class="lema">Tecnología para tu día a día</p>
+    </div>
+    <button
+      class="btn-tema"
+      type="button"
+      (click)="alternarTema()"
+      [attr.aria-label]="oscuro ? 'Activar tema claro' : 'Activar tema oscuro'">
+      {{ oscuro ? '☀️' : '🌙' }}
+    </button>
+  </div>
+</header>
+
+<main class="contenedor">
+
+  <section class="resumen">
+    <div class="stat">
+      <strong>{{ productos.length }}</strong>
+      <span>productos</span>
+    </div>
+    <div class="stat">
+      <strong>{{ cantidadCategorias }}</strong>
+      <span>categorías</span>
+    </div>
+    <div class="stat">
+      <strong>{{ valorInventario | currency:'USD' }}</strong>
+      <span>valor del inventario</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="busqueda">
+      <label for="buscar">🔍 Buscar</label>
+      <input
+        id="buscar"
+        type="text"
+        placeholder="Escribe el nombre del producto..."
+        autocomplete="off"
+        [(ngModel)]="filtro">
+
+      <select id="orden" [(ngModel)]="orden" aria-label="Ordenar productos">
+        <option value="relevancia">Orden original</option>
+        <option value="nombre">Nombre (A–Z)</option>
+        <option value="precio-asc">Precio: menor a mayor</option>
+        <option value="precio-desc">Precio: mayor a menor</option>
+        <option value="stock">Mayor stock</option>
+      </select>
+    </div>
+
+    <div class="chips" role="group" aria-label="Filtrar por categoría">
+      @for (c of categorias; track c) {
+        <button
+          type="button"
+          class="chip"
+          [class.activo]="categoriaActiva === c"
+          (click)="elegirCategoria(c)">
+          {{ c }}
+        </button>
+      }
+    </div>
+
+    <div class="barra-inferior">
+      <span class="contador">
+        Mostrando <strong>{{ productosFiltrados.length }}</strong> de {{ productos.length }} productos
+      </span>
+      <div class="vistas">
+        <button type="button" class="btn-vista" [class.activo]="vista === 'tarjetas'" (click)="cambiarVista('tarjetas')">▦ Tarjetas</button>
+        <button type="button" class="btn-vista" [class.activo]="vista === 'listado'" (click)="cambiarVista('listado')">☰ Listado</button>
+      </div>
+    </div>
+  </section>
+
+  @if (productosFiltrados.length === 0) {
+    <div class="sin-resultados">
+      <span class="emoji-vacio" aria-hidden="true">🕵️</span>
+      <p>No encontramos productos con esos criterios.</p>
+      <button type="button" class="btn-limpiar" (click)="filtro = ''; categoriaActiva = 'Todas'">Limpiar filtros</button>
+    </div>
+  } @else if (vista === 'tarjetas') {
+    <section class="grid-tarjetas">
+      @for (p of productosFiltrados; track p.id; let i = $index) {
+        <app-product-card [producto]="p" [style.animation-delay]="(i * 70) + 'ms'" />
+      }
+    </section>
+  } @else {
+    <app-product-list [productos]="productosFiltrados" />
+  }
+
+</main>
+
+<footer class="pie">
+  Hecho con Angular · Datos de ejemplo
+</footer>

@@ -1,0 +1,56 @@
+:root {
+  --fondo: #f3f4f8;
+  --superficie: #ffffff;
+  --texto: #222222;
+  --texto-suave: #666666;
+  --primario: #1e3a5f;
+  --sobre-primario: #ffffff;
+  --acento: #f2a541;
+  --borde: #e3e6ee;
+  --verde: #1a7f4b;
+  --rojo: #c0392b;
+  --tinte: #f7f8fb;
+  --sombra: rgba(0, 0, 0, 0.08);
+  --encabezado: linear-gradient(135deg, #1e3a5f 0%, #2f6fa8 100%);
+}
+
+:root.oscuro {
+  --fondo: #0f1624;
+  --superficie: #19243a;
+  --texto: #e8ecf4;
+  --texto-suave: #9aa6bd;
+  --primario: #7fb2ff;
+  --sobre-primario: #0f1624;
+  --acento: #f5b25c;
+  --borde: #2a3850;
+  --verde: #3ddc97;
+  --rojo: #ff7a6b;
+  --tinte: #1f2c45;
+  --sombra: rgba(0, 0, 0, 0.45);
+  --encabezado: linear-gradient(135deg, #0b1220 0%, #1b2d4d 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.oculto {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
